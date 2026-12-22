@@ -1,0 +1,20 @@
+{
+  "name": "agons-travel-animate",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "country-flag-icons": "1.5.19",
+    "lucide-static": "^0.544.0",
+    "maplibre-gl": "4.7.1",
+    "mediabunny": "^1.66.8"
+  },
+  "devDependencies": {
+    "vite": "5.4.10"
+  }
+}

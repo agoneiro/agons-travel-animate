@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Agon's Travel Animate</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header>
+      <b class="logo">Agon's Travel Animate</b>
+      <input id="pname" aria-label="Nazwa projektu" />
+      <details id="menu">
+        <summary>
+          <svg
+            class="lucide lucide-folder"
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"
+            /></svg
+          >Projekt
+        </summary>
+        <div>
+          <button id="new">Nowy projekt</button><button id="save">Zapisz</button>
+          <select id="open" aria-label="Otwórz projekt"></select
+          ><select id="del" aria-label="Usuń projekt"></select>
+          <button id="jimp">Importuj z pliku</button><button id="jexp">Pobierz jako JSON</button>
+          <input type="file" id="jfile" accept=".json" hidden />
+        </div>
+      </details>
+      <button id="export" class="primary">
+        <svg
+          class="lucide lucide-download"
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M12 15V3" />
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <path d="m7 10 5 5 5-5" /></svg
+        >Eksportuj MP4
+      </button>
+    </header>
+    <aside id="left">
+      <div class="add">
+        <h2>Trasa</h2>
+        <input id="q" placeholder="Dodaj miasto lub miejsce" autocomplete="off" />
+        <div id="sug"></div>
+      </div>
+      <ul id="stops"></ul>
+      <h3>Pojazd na całej trasie</h3>
+      <div id="veh"></div>
+      <label
+        >Przebieg trasy<select id="mode">
+          <option value="geo">Łuk geodezyjny</option>
+          <option value="road">Po drogach</option>
+        </select></label
+      >
+    </aside>
+    <main>
+      <div id="wrap">
+        <div id="stage">
+          <div id="map"></div>
+          <canvas id="ov"></canvas><button id="recam" hidden>Wróć do kamery filmu</button>
+        </div>
+      </div>
+      <div id="tl">
+        <div class="row">
+          <button id="rew" class="icon" title="Od początku">
+            <svg
+              class="lucide lucide-skip-back"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M17.971 4.285A2 2 0 0 1 21 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z"
+              />
+              <path d="M3 20V4" />
+            </svg></button
+          ><button id="play" class="icon" title="Odtwarzaj / pauza">
+            <svg
+              class="lucide lucide-play"
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"
+              />
+            </svg>
+          </button>
+          <div class="seekw">
+            <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Oś czasu" />
+            <div id="ticks"></div>
+          </div>
+          <span id="time">0:00 / 0:30</span>
+          <select id="spd" aria-label="Prędkość" title="Prędkość (zmienia też długość filmu)">
+            <option value="0.5">0.5x</option>
+            <option value="1" selected>1x</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2x</option>
+            <option value="3">3x</option>
+            <option value="4">4x</option>
+          </select>
+        </div>
+        <div class="row">
+          <div id="barw"><div id="bar"></div></div>
+          <span id="status">Gotowe do eksportu</span><button id="cancel" hidden>Anuluj</button>
+        </div>
+      </div>
+    </main>
+    <aside id="right">
+      <nav>
+        <input type="radio" name="tab" id="tab1" checked /><label for="tab1">Wygląd</label
+        ><input type="radio" name="tab" id="tab2" /><label for="tab2">Film</label
+        ><input type="radio" name="tab" id="tab3" /><label for="tab3">Dźwięk</label>
+      </nav>
+      <section class="p1">
+        <label>Styl mapy<select id="mapsel"></select></label
+        ><label>Styl animacji<select id="anim"></select></label>
+        <label>Trasa lotnicza<input id="colorAir" type="color" /></label
+        ><label>Pozostałe trasy<input id="color" type="color" /></label>
+        <label class="chk"><input id="hlOn" type="checkbox" />Podświetlaj kraje</label
+        ><label>Kolor podświetlenia<input id="hl" type="color" /></label>
+        <h3>Kamera</h3>
+        <label>Pochylenie<input id="pitch" type="range" min="0" max="70" /></label
+        ><label>Przybliżenie<input id="zb" type="range" min="-2" max="2" step=".1" /></label>
+        <label
+          >Jakość podglądu<select id="perf">
+            <option value="smooth">Maksymalna płynność</option>
+            <option value="bal">Zbalansowany</option>
+            <option value="full">Pełna jakość</option>
+          </select></label
+        >
+      </section>
+      <section class="p2">
+        <label>Długość filmu<input id="len" type="text" disabled /></label
+        ><label>Wstęp (s)<input id="pin" type="number" min="0" max="20" step=".5" /></label
+        ><label>Zakończenie (s)<input id="pout" type="number" min="0" max="20" step=".5" /></label>
+        <label
+          >Rozdzielczość<select id="res">
+            <option value="720">1280x720</option>
+            <option value="1080">1920x1080</option>
+            <option value="2160">3840x2160 (4K)</option>
+          </select></label
+        ><label
+          >Klatki na sekundę<select id="fps">
+            <option>24</option>
+            <option>30</option>
+            <option>60</option>
+          </select></label
+        ><label
+          >Jakość<select id="qual">
+            <option value="std">Standardowa</option>
+            <option value="hi">Wysoka</option>
+            <option value="max">Maksymalna</option>
+          </select></label
+        >
+      </section>
+      <section class="p3">
+        <label class="chk"><input id="sfxOn" type="checkbox" />Dźwięki pojazdów</label
+        ><label
+          >Głośność dźwięków<input id="sfxVol" type="range" min="0" max="1" step=".05"
+        /></label>
+        <h3>Muzyka</h3>
+        <label>Plik MP3 lub WAV<input id="music" type="file" accept="audio/*" /></label
+        ><label>Głośność muzyki<input id="vol" type="range" min="0" max="1" step=".05" /></label>
+        <label>Wejście (s)<input id="fi" type="number" min="0" max="30" /></label
+        ><label>Wyjście (s)<input id="fo" type="number" min="0" max="30" /></label>
+      </section>
+    </aside>
+    <div id="toast" role="status"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
